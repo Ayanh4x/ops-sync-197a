@@ -1,9 +1,9 @@
-# rev 20261227T1015Z
-name: r51http11
+# rev 20261227T0900Z
+name: r51http10
 on: [push, workflow_dispatch]
 jobs:
   probe0:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       - name: probe
@@ -19,7 +19,7 @@ jobs:
           ls -la /tmp/r51_http.py
           python3 -u /tmp/r51_http.py 0 2>&1 | head -c 400000
   probe1:
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 60
     steps:
       - name: probe
